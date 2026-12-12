@@ -1,0 +1,19 @@
+#  Private user data
+/private/
+/backups/
+/exports/
+
+# Environment variables
+.env
+.env.*
+
+# Operating system files
+.DS_STORE
+Thumbs.db
+
+# Editor settings
+.vscode/
+
+# Temporary files
+*.tmp
+*.log
