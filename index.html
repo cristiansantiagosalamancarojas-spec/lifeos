@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, 
+        initial-scale=1.0">
+        <title>LifeOS</title>
+       
+        <link rel="stylesheet" href="css/styles.css">
+        <script type="module" src="js/app.js"></script>
+    </head>
+    <body>
+        <header>
+            <h1>LifeOS</h1>
+            <p>Tu sistema de gestión personal</p>
+            <p id="current-date">Fecha pendiente</p>
+        </header>
+        <main>
+            <section id="day-section">
+                <h2>Tipo de Jornada</h2>
+                <label for="day-type">Selecciona tu Jornada</label>
+                <select id="day-type">
+                    <option value="" selected disabled>Seleccionar Jornada</option>
+                    <option value="free">Jornada Libre</option>
+                    <option value="work">Jornada Laboral</option>
+                    <option value="mixed">Jornada Mixta</option>
+                    <option value="rest">Jornada de Descanso</option>
+                    <option value="custom">Jornada Personalizada</option>
+                </select>
+            </section>
+            <section id="goals-section">
+                <h2>Objetivos Diarios</h2>
+                    <div id="daily-goals">
+                        <p>Selecciona un tipo de jornada</p>
+                    </div>
+            </section>
+            <section id="habits-section">
+                <h2>Disciplina y hábitos</h2>
+                    <div id="daily-habits">
+                        <p>Próximamente</p>
+                    </div>
+            </section>
+        </main>
+        <footer>
+            <nav aria-label="Navegación principal">
+                <button type="button" id="today-button">Hoy</button>
+                <button type="button" id="history-button">Historial</button>
+                <button type="button" id="settings-button">Ajustes</button>
+            </nav>
+        </footer>
+    </body>
+</html>
