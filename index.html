@@ -1,52 +1,150 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, 
-        initial-scale=1.0">
-        <title>LifeOS</title>
-       
-        <link rel="stylesheet" href="css/styles.css">
-        <script type="module" src="js/app.js"></script>
-    </head>
-    <body>
-        <header>
-            <h1>LifeOS</h1>
-            <p>Tu sistema de gestión personal</p>
-            <p id="current-date">Fecha pendiente</p>
-        </header>
-        <main>
-            <section id="day-section">
-                <h2>Tipo de Jornada</h2>
-                <label for="day-type">Selecciona tu Jornada</label>
-                <select id="day-type">
-                    <option value="" selected disabled>Seleccionar Jornada</option>
-                    <option value="free">Jornada Libre</option>
-                    <option value="work">Jornada Laboral</option>
-                    <option value="mixed">Jornada Mixta</option>
-                    <option value="rest">Jornada de Descanso</option>
-                    <option value="custom">Jornada Personalizada</option>
-                </select>
-            </section>
-            <section id="goals-section">
-                <h2>Objetivos Diarios</h2>
-                    <div id="daily-goals">
-                        <p>Selecciona un tipo de jornada</p>
-                    </div>
-            </section>
-            <section id="habits-section">
-                <h2>Disciplina y hábitos</h2>
-                    <div id="daily-habits">
-                        <p>Próximamente</p>
-                    </div>
-            </section>
-        </main>
-        <footer>
-            <nav aria-label="Navegación principal">
-                <button type="button" id="today-button">Hoy</button>
-                <button type="button" id="history-button">Historial</button>
-                <button type="button" id="settings-button">Ajustes</button>
-            </nav>
-        </footer>
-    </body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, 
+        initial-scale=1.0"
+    />
+    <title>LifeOS</title>
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>LifeOS</h1>
+      <p>Sistema de gestión personal</p>
+      <p id="current-date">Fecha pendiente</p>
+    </header>
+    <main>
+      <section id="day-section">
+        <h2>Tipo de Jornada</h2>
+        <label for="day-type">Selecciona tu Jornada</label>
+        <select id="day-type">
+          <option value="" selected disabled>Seleccionar Jornada</option>
+          <option value="free">Jornada Libre</option>
+          <option value="work">Jornada Laboral</option>
+          <option value="mixed">Jornada Mixta</option>
+          <option value="rest">Jornada de Descanso</option>
+          <option value="custom">Jornada Personalizada</option>
+        </select>
+      </section>
+      
+      <section id="custom-section" hidden>
+        <h2>Configurar Jornada Personalizada</h2>
+        <form id="custom-form">
+          <label for="custom-english">Inglés</label>
+          <input type="number" id="custom-english" name="english" min="0" step="1"
+          value="0" required>
+          
+          <label for="custom-technical">Formación Técnica</label>
+          <input type="number" id="custom-technical" name="technical-training" min="0" 
+          step="1" value="0" required>
+
+          <label for="custom-projects">Proyectos</label>
+          <input type="number" id="custom-projects" name="projects" min="0"
+          step="1" value="0" required>
+
+          <label for="custom-employment">Empleabilidad</label>
+          <input type="number" id="custom-employment" name="employment" min="0"
+          step="1" value="0" required>
+
+          <label for="custom-organization">Organización</label>
+          <input type="number" id="custom-organizartion" name="organization" min="0"
+          step="1" value="0" required>
+
+          <button type="submit">Generar Objetivos</button>
+          <p id="custom-error" role="status"></p>
+        </form>
+      </section>
+      <section id="summary-section" hidden>
+        <h2>Resumen de la Jornada</h2>
+        <div class="progress-summary">
+          <p>Cumplimiento de objetivos</p>
+          <strong id="goal-progress">-</strong>
+        </div>
+        
+        <d1 class="summary-grid">
+          <dt>Minutos planificados</dt>
+          <dd id="planned-minutes">-</dd>
+        
+          <dt>Minutos realizados</dt>
+          <dd id="actual-minutes">-</dd>
+        
+          <dt>Cumplimiento temporal</dt>
+          <dd id="time-progress">-</dd>
+        
+          <dt>Completados</dt>
+          <dd id="completed-count">0</dd>
+        
+          <dt>Parciales</dt>
+          <dd id="partial-count">0</dd>
+        
+          <dt>Incumplido</dt>
+          <dd id="failed-count">0</dd>
+        
+          <dt>No aplica</dt>
+          <dd id="not-applicable-count">0</dd>
+        
+          <dt>Pendientes</dt>
+          <dd id="pending-count">0</dd>
+        </d1>
+      </section>
+      <section id="goals-section">
+        <h2>Objetivos Diarios</h2>
+        <div id="daily-goals">
+          <p>Selecciona un tipo de jornada</p>
+        </div>
+      </section>
+      <section id="habits-section">
+        <h2>Disciplina y hábitos</h2>
+
+        <div id="daily-habits">
+          <h3>Sueño y descanso</h3>
+
+          <label for="bedtime">Hora de acostarse</label>
+          <input type="time" id="bedtime" name="bedtime">
+          
+          <label for="sleep-time">Hora aproximada de dormir</label>
+          <input type="time" id="sleep-time" name="sleepTime">
+
+          <label for="wake-time">Primer despertar</label>
+          <input type="time" id="wake-time" name="wakeTime">
+
+          <label for="get-up-time">Hora de levantarse</label>
+          <input type="time" id="get-up-time" name="getUpTime">
+
+          <div class="habit-indicator">
+            <span>Duración estimada del sueño</span>
+            <strong id="sleep-duration">Sin registrar</strong>
+          </div>
+          
+          <div class="habit-indicator">
+            <span>Latencia de levantamiento</span>
+            <strong id="get-up-delay">Sin registrar</strong>
+          </div>
+          <p id="get-up-target">Meta: Sin configurar</p>
+          <p id="get-up-status">No aplica</p>
+
+          <h3>Consumo digital</h3>
+
+          <label for="tiktok-minutes">Minutos diarios de TikTok</label>
+          <input type="number" id="tiktok-minutes" name="tiktokMinutes" min="0"
+          max="1440" step="1" placeholder="Ej. 90">
+
+          <p id="tiktok-target">Meta: Sin configurar</p>
+          <p id="tiktok-status">No aplica</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <nav aria-label="Navegación principal">
+        <button type="button" id="today-button">Hoy</button>
+        <button type="button" id="history-button">Historial</button>
+        <button type="button" id="settings-button">Ajustes</button>
+      </nav>
+    </footer>
+  </body>
 </html>
